@@ -7,7 +7,7 @@
   "description": "Drive Adobe After Effects from any MCP client via ExtendScript. macOS uses AppleScript; Windows uses COM automation.",
   "long_description": "Lets Claude (or any MCP client) control Adobe After Effects: query projects, create comps, add solids and text layers, set layer properties, queue and run renders, or execute arbitrary ExtendScript. Works with any AE version that supports CC-style scripting (CC 2018+).",
   "author": {
-    "name": "Ramesh"
+    "name": "Ramesh Vishwakarma"
   },
   "license": "MIT",
   "homepage": "https://github.com/vis-ramesh/after-effects-mcp",
