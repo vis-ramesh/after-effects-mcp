@@ -1,0 +1,15 @@
+# Build & deps
+node_modules/
+dist/
+build/
+*.mcpb
+
+# Local-only
+.claude/
+.DS_Store
+*.log
+.env
+.env.local
+
+# Test/dev assets that aren't part of the package
+Assets/

@@ -1,0 +1,73 @@
+{
+  "manifest_version": "0.1",
+  "dxt_version": "0.1",
+  "name": "after-effects-mcp",
+  "display_name": "After Effects MCP",
+  "version": "0.2.0",
+  "description": "Drive Adobe After Effects from any MCP client via ExtendScript. macOS uses AppleScript; Windows uses COM automation.",
+  "long_description": "Lets Claude (or any MCP client) control Adobe After Effects: query projects, create comps, add solids and text layers, set layer properties, queue and run renders, or execute arbitrary ExtendScript. Works with any AE version that supports CC-style scripting (CC 2018+).",
+  "author": {
+    "name": "Ramesh"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/vis-ramesh/after-effects-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vis-ramesh/after-effects-mcp.git"
+  },
+  "keywords": ["mcp", "after-effects", "adobe", "extendscript", "automation"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "AE_APP_NAME": "${user_config.ae_app_name}",
+        "AE_BUNDLE_ID": "${user_config.ae_bundle_id}",
+        "AE_WIN_PROGID": "${user_config.ae_win_progid}"
+      }
+    }
+  },
+  "user_config": {
+    "ae_app_name": {
+      "type": "string",
+      "title": "AE app name (macOS, optional)",
+      "description": "Pin to a specific After Effects version, e.g. 'Adobe After Effects 2025'. Leave blank for auto-detect via bundle id.",
+      "required": false,
+      "default": ""
+    },
+    "ae_bundle_id": {
+      "type": "string",
+      "title": "AE bundle id (macOS, optional)",
+      "description": "Override the macOS bundle id used to find AE. Default works for AE CC 2018+.",
+      "required": false,
+      "default": ""
+    },
+    "ae_win_progid": {
+      "type": "string",
+      "title": "AE COM ProgID (Windows, optional)",
+      "description": "Override the COM ProgID used to launch AE on Windows. Default 'AfterFX.Application' works for most installs.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "tools": [
+    { "name": "ae_get_project_info", "description": "Return AE version, project file path, and item counts." },
+    { "name": "ae_list_comps", "description": "List every composition in the project." },
+    { "name": "ae_get_comp", "description": "Full detail for one composition, including all layers." },
+    { "name": "ae_create_comp", "description": "Create a new composition." },
+    { "name": "ae_add_solid", "description": "Add a solid layer to a composition." },
+    { "name": "ae_add_text_layer", "description": "Add a text layer with optional font, size, color, and position." },
+    { "name": "ae_set_layer_property", "description": "Set any layer property by dotted path." },
+    { "name": "ae_run_extendscript", "description": "Run arbitrary ExtendScript — escape hatch for anything not covered above." },
+    { "name": "ae_add_to_render_queue", "description": "Add a comp to the render queue with optional output path." },
+    { "name": "ae_render_now", "description": "Block-render every queued item." }
+  ]
+}

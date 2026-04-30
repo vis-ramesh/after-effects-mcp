@@ -1,0 +1,61 @@
+{
+  "name": "after-effects-mcp",
+  "version": "0.2.0",
+  "description": "Model Context Protocol server for Adobe After Effects on macOS and Windows. Drive AE via ExtendScript over AppleScript (Mac) or COM (Windows).",
+  "type": "module",
+  "bin": {
+    "after-effects-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "start": "node dist/index.js",
+    "dev": "tsc && node dist/index.js",
+    "inspect": "npx -y @modelcontextprotocol/inspector node dist/index.js",
+    "test": "npm run build && node scripts/smoke-test.mjs",
+    "build:mcpb": "node scripts/build-mcpb.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "archiver": "^7.0.1",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "os": [
+    "darwin",
+    "win32"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "after-effects",
+    "adobe",
+    "extendscript",
+    "automation",
+    "claude",
+    "ae"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vis-ramesh/after-effects-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vis-ramesh/after-effects-mcp/issues"
+  },
+  "homepage": "https://github.com/vis-ramesh/after-effects-mcp#readme"
+}
